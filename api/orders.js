@@ -1,7 +1,12 @@
-// Makon demo order service: one private Vercel Blob holds the order list.
+// Makon demo order service.
+// With a Vercel Blob store connected, orders are kept in one private blob file.
+// Without one, orders are kept in the server's memory (demo only: they can
+// disappear when Vercel restarts the function after a quiet spell).
 import { put, get } from '@vercel/blob';
 
-const PIN = process.env.STAFF_PIN || '';
+const PIN = process.env.STAFF_PIN || '1234'; // demo staff PIN
+const HAS_BLOB = !!(process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID);
+const mem = globalThis.__makonOrders || (globalThis.__makonOrders = []);
 const FILE = 'store/orders.json';
 const MAX = 150;
 
@@ -17,6 +22,7 @@ const pinOk = p => !!PIN && typeof p === 'string' && p === PIN;
 const wait = ms => new Promise(r => setTimeout(r, ms));
 
 async function load() {
+  if (!HAS_BLOB) return mem.slice();
   try {
     const r = await get(FILE, { access: 'private', useCache: false });
     if (!r || r.statusCode !== 200) return [];
@@ -28,6 +34,7 @@ async function load() {
   }
 }
 async function save(list) {
+  if (!HAS_BLOB) { mem.length = 0; mem.push(...list.slice(0, MAX)); return; }
   await put(FILE, JSON.stringify(list.slice(0, MAX)), {
     access: 'private', allowOverwrite: true, addRandomSuffix: false,
     contentType: 'application/json', cacheControlMaxAge: 60

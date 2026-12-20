@@ -4,8 +4,8 @@ Concept demo of a hostel-delivery shopping app for students near Makon Mega Mark
 Not the official Makon app. No real payments.
 
 - `/` buyer app
-- `/staff` staff app (PIN)
+- `/staff` (or `/admin`) staff app, PIN 1234
 - `/api/orders` shared order service (Vercel Function + private Vercel Blob store)
 
-Setup on Vercel (free Hobby plan): import this repo, add environment variable `STAFF_PIN` (6 digits),
-then Storage > Create > Blob (Private) and connect it to the project, then redeploy.
+Setup on Vercel (free Hobby plan): import this repo, 
+optionally Storage > Create > Blob (Private) to keep orders permanently. Staff PIN is 1234 unless `STAFF_PIN` is set.

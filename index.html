@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Makon buyer app</title>
+<title>Makon buyer app</title><link rel="icon" href="/icon-buyer.png"><link rel="apple-touch-icon" href="/icon-buyer.png"><meta name="apple-mobile-web-app-title" content="Makon"><meta name="application-name" content="Makon">
 <meta name="claude:search" content="A quick-commerce grocery app for a supermarket in Bukhara, Uzbekistan, for international students in nearby hostels, laid out like Blinkit, Zepto or Yandex Lavka. Shoppers see a delivery time, search with live results, tap stories and banners, browse categories in a side rail, add 3D-rendered demo products with plus and minus steppers, and check out from a sticky cart bar with time slots, Click or Payme (demo), points and invite codes. Orders show a live courier map; a 3D store map locates any item's floor, aisle, cabinet and shelf.">
 <meta name="theme-color" content="#fff4cc">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -693,7 +693,7 @@ img.ld{object-position:-9999px 0;background:linear-gradient(100deg,light-dark(#e
    <div class="mi"><span class="mic"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><span data-i="lang_l">Language</span><div class="lsel"><button data-lang="en">EN</button><button data-lang="uz">UZ</button><button data-lang="ru">RU</button></div></div>
    <button class="mi" data-tg="bot"><span class="mic" style="background:#229ed9;color:#fff"><svg class="i" viewBox="0 0 24 24"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/></svg></span><span data-i="tg_card_h">Order on Telegram</span><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
    <button class="mi" data-join><span class="mic"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20a6 6 0 0 1 12 0M17 8v6M14 11h6"/></svg></span><span data-i="join_h">Join the Makon student team</span><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
-   <a class="mi" href="/staff"><span class="mic" style="background:#303030;color:#fff"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><span data-i="staff_l">For Makon staff</span><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
+   
   </div>
   <div class="sec"><div class="sh"><h2 data-i="info_h">About the store</h2></div><p class="demo" data-i="src_note" style="margin:0"></p><div class="facts" id="facts"></div></div>
   <p class="demo" data-i="foot"></p>
@@ -901,7 +901,7 @@ applyCustom();
 
 /* ---------- shared orders via the Makon order service (/api/orders) ---------- */
 let remote={},dbSeen=null,dbAddNew=false,staffPin=null,dbCb=null,dbBusy=false;
-const PINLEN=6;
+const PINLEN=4;
 const okeys=()=>LS.get('makon3-okeys',{});
 function mergeRemote(){const have=new Map(orders.map(o=>[o.no,o]));
  Object.values(remote).forEach(r=>{if(!r||!r.no)return;let o=have.get(r.no);if(!o&&dbAddNew&&r.o&&Array.isArray(r.o.items)){o=Object.assign({},r.o,{live:true,cx:!!r.cx});orders.push(o);have.set(o.no,o)}
